@@ -495,7 +495,7 @@ LorawanHelper::EnablePcapInternal(std::string prefix,
         filename = pcapHelper.GetFilenameFromDevice(prefix, device);
     }
 
-    auto file = pcapHelper.CreateFile(filename, std::ios::out, PcapHelper::DLT_LORATAP);
+    auto file = pcapHelper.CreateFile(filename, std::ios::out, iana::linktype::LORATAP);
     phy->TraceConnectWithoutContext("SnifferRx",
                                     MakeBoundCallback(&LorawanHelper::PcapSniffRxEvent, file));
     phy->TraceConnectWithoutContext("SnifferTx",
